@@ -1,0 +1,5 @@
+# Build output and coverage, in case a native toolchain is ever used.
+/bin/
+*.test
+*.out
+coverage.*
