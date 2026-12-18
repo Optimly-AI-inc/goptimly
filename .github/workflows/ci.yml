@@ -1,0 +1,13 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The same image and the same command a contributor runs locally, so CI
+      # cannot pass while `make check` fails, or the reverse.
+      - run: make check
